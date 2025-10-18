@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>User-Registration</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/daisyui@5"
+      rel="stylesheet"
+      type="text/css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  </head>
+  <body>
+    <header></header>
+    <main>
+      <section class="flex h-screen">
+        {% include "user_auth/components/login_registration_banner.html" %}
+        <div class="flex items-center grow px-8 py-16 overflow-auto">
+          <form class="w-full" method="post" >
+            {% csrf_token %}
+            <h2 class="text-3xl font-bold mb-5">Sign Up</h2>
+            <fieldset class="fieldset w-full">
+              <legend class="fieldset-legend text-sm">First Name</legend>
+              <input
+                name="firstName"
+                value="{{ firstName|default:"" }}"
+                type="text"
+                class="input w-full"
+                autocomplete="off"
+                placeholder="First Name"
+                required
+              />
+            </fieldset>
+            <fieldset class="fieldset w-full">
+              <legend class="fieldset-legend text-sm">Last Name</legend>
+              <input
+                name="lastName"
+                value="{{ lastName|default:"" }}"
+                type="text"
+                class="input w-full"
+                autocomplete="off"
+                placeholder="Last Name"
+                required
+              />
+            </fieldset>
+            <fieldset class="fieldset w-full">
+              <legend class="fieldset-legend text-sm">Email</legend>
+              <input
+                name="email"
+                value="{{ email|default:"" }}"
+                type="email"
+                class="input w-full"
+                autocomplete="off"
+                placeholder="Email"
+                required
+              />
+            </fieldset>
+            <fieldset class="fieldset w-full">
+              <legend class="fieldset-legend text-sm">Password</legend>
+              <input
+                name="password"
+                type="password"
+                class="input w-full"
+                autocomplete="off"
+                placeholder="Password"
+                required
+              />
+            </fieldset>
+            <fieldset class="fieldset w-full">
+              <legend class="fieldset-legend text-sm">Confirm Password</legend>
+              <input
+                name="confirmPassword"
+                type="password"
+                class="input w-full"
+                autocomplete="off"
+                placeholder="Confirm Password"
+                required
+              />
+            </fieldset>
+            <label class="label mt-4">
+              <input type="checkbox" checked="checked" class="checkbox" name="accepted_terms" />
+              I agree to the <span class="text-black">Terms of User</span>
+            </label>
+            <div class="flex items-center gap-4 mt-6">
+              <button class="btn btn-secondary rounded-4xl grow">
+                Sign Up
+              </button>
+              <a href={% url "login" %} class="link link-hover grow"
+                >Sign In <i class="fa-solid fa-arrow-right"></i
+              ></a>
+            </div>
+          </form>
+        </div>
+      </section>
+      {% include "components/toast.html" %}
+    </main>
+    <footer></footer>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </body>
+</html>

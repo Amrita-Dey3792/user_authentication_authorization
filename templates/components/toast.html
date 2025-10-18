@@ -1,0 +1,26 @@
+{% if messages %}
+<ul class="messages">
+  {% for message in messages %}
+  <div class="toast toast-end">
+    <div class="alert alert-{{ message.tags }}">
+      <span class="text-white">{{ message }} <i onclick="toastClose()" class="fa-solid fa-xmark cursor-pointer"></i></span>
+    </div>
+  </div>
+  {% endfor %}
+</ul>
+{% endif %}
+
+<script>
+    {% if messages %}
+        setTimeout(() => {
+            const toast = document.querySelector(".toast");
+            toast.classList.add('hidden');
+        }, 5000)
+    {% endif %}
+
+    function toastClose() {
+        const toast = document.querySelector(".toast");
+        toast.classList.add('hidden');
+    }
+
+</script>

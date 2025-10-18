@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<section class=" max-w-screen-lg mt-10 mx-auto gap-6">
+    <div class="flex justify-center">
+        {% if request.user.photo %}
+        <img class="w-[150px] h-[150px] rounded-full" src={{ request.user.photo.url}} alt="">
+        {% else %}
+        <img class="w-[150px] h-[150px] rounded-full" src={% static "cover.png" %} alt="">
+        {% endif %}
+        
+    </div>
+    <form class="w-full" method="post" enctype='multipart/form-data'>
+            {% csrf_token %}
+            <h2 class="text-3xl font-bold mb-5 text-center mt-5">My Profile</h2>
+            <fieldset class="fieldset w-full">
+              <legend class="fieldset-legend">First Name</legend>
+              <input
+                value="{{ request.user.first_name }}"
+                name="firstName"
+                type="text"
+                class="input w-full"
+                autocomplete="off"
+                placeholder="First Name"
+                required
+              />
+            </fieldset>
+            <fieldset class="fieldset w-full">
+              <legend class="fieldset-legend">Last Name</legend>
+              <input
+                value="{{ request.user.last_name}}"
+                name="lastName"
+                type="text"
+                class="input w-full"
+                autocomplete="off"
+                placeholder="Last Name"
+                required
+              />
+            </fieldset>
+            <fieldset class="fieldset w-full">
+              <legend class="fieldset-legend">Email</legend>
+              <input
+                value={{ request.user.email }}
+                name="email"
+                type="email"
+                class="input w-full"
+                autocomplete="off"
+                placeholder="Email"
+                required
+                disabled
+              />
+            </fieldset>
+           <fieldset class="fieldset w-full">
+              <legend class="fieldset-legend">Change Photo</legend>
+              <input
+                name="photo"
+                type="file"
+                class="file-input w-full"
+                autocomplete="off"
+                placeholder="Email"
+              />
+            </fieldset>
+
+            <fieldset class="fieldset w-full">
+              <legend class="fieldset-legend">Address</legend>
+              <textarea name="address" class="textarea w-full">{{ request.user.address }}</textarea>
+            </fieldset>
+
+            <button class="btn btn-neutral mt-5">UPDATE</button>
+          
+          </form>
+         
+</section>
+{% endblock %}
